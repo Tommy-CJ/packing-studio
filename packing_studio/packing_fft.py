@@ -126,4 +126,3 @@ class PackingFFT:
             thresholds, device=device, dtype=torch.float32,
         ).reshape(-1, 1, 1, 1) + .5
         return (count[(slice(None), *needed)] < cutoff).cpu().numpy()
-

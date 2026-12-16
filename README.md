@@ -12,6 +12,8 @@ conda run -n packing-studio python -m pip install -r requirements.txt
 conda run --no-capture-output -n packing-studio python -m packing_studio
 ```
 
+设置好 Conda 环境后，在资源管理器中双击 `异形货物装箱工作台.lnk` 或 `启动工作台.cmd` 即可启动。请把两者放在项目根目录。启动脚本会优先使用已有的 `learning3d` 环境，否则使用 `packing-studio`。
+
 内置模拟示例可以直接运行。实拍分割需要在项目根目录创建 `weights/` 并将 MobileSAM 权重保存为 `weights/mobile_sam.pt`。文件的 SHA-256 为 `6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f`。[下载 MobileSAM 权重](https://github.com/ChaoningZhang/MobileSAM/raw/f706ad9c4eb7f219c00d9050e46328518ffb65d2/weights/mobile_sam.pt)
 
 MobileSAM 自动选择 PyTorch 可用的 CUDA 或 Intel XPU 设备，也支持 CPU。配置 Intel XPU 时，可从官方 XPU 索引安装对应的 PyTorch 和 TorchVision，例如 `conda run -n packing-studio python -m pip install torch==2.9.1+xpu torchvision==0.24.1+xpu --index-url https://download.pytorch.org/whl/xpu`。Windows 下使用上面的 `conda run` 启动命令加载环境内的 SYCL 运行库。

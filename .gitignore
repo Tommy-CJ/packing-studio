@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/.venv/
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/data/
+/weights/
+/.packing-settings.ini
+/0.6
